@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Arahkan ke Link</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #e74c3c; /* Warna accent merah menyentuh */
+            --secondary-color: #2c3e50;
+            --bg-light: #f9e9e7;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { line-height: 1.6; color: var(--text-color); }
+        a { text-decoration: none; color: inherit; }
+
+        /* Navbar */
+        header { background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: fixed; width: 100%; top: 0; z-index: 1000; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 5%; max-width: 1200px; margin: 0 auto; }
+        .logo { font-size: 1.5rem; font-weight: 600; color: var(--primary-color); }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary-color); }
+        .btn-cta { background: var(--primary-color); color: var(--white); padding: 0.5rem 1.5rem; border-radius: 5px; transition: background 0.3s; }
+        .btn-cta:hover { background: #c0392b; color: var(--white); }
+
+        /* --- HALAMAN UTAMA (FOKUS LINK) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--bg-light) 0%, #fff 100%);
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 { font-size: 3rem; color: var(--secondary-color); margin-bottom: 0.5rem; }
+        .hero p { font-size: 1.2rem; color: #555; margin-bottom: 2rem; max-width: 600px; }
+
+        /* TOMBOL UTAMA - FOKUS INI */
+        .btn-main {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 1.2rem 2.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .btn-main:hover {
+            background: #c0392b;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.5);
+        }
+
+        /* Fitur ringan di bawah */
+        .features { padding: 4rem 5%; max-width: 1200px; margin: 0 auto; text-align: center; }
+        .section-title { font-size: 2rem; color: var(--secondary-color); margin-bottom: 2rem; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+        .card { background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: transform 0.3s; }
+        .card:hover { transform: translateY(-3px); }
+        .card h3 { color: var(--primary-color); margin-bottom: 0.5rem; }
+
+        footer { background: var(--secondary-color); color: #fff; text-align: center; padding: 2rem; margin-top: 3rem; }
+        
+        @media (max-width: 768px) { .hero h1 { font-size: 2rem; } .btn-main { font-size: 1.1rem; padding: 1rem 2rem; } }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav>
+            <div class="logo">BrandSaya.</div>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#about">Tentang</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HALAMAN UTAMA: FOKUS LINK -->
+    <section class="hero" id="home">
+        <div>
+            <h1>Dapatkan Manfaat Spesial</h1>
+            <p>Klik tombol di bawah ini untuk langsung diakses ke sumber daya atau partner kami.</p>
+            
+            <!-- TOMBOL UTAMA - GANTI URL DI SINI -->
+            <a href="URL_ANDAS_ANDA_DISINI" class="btn-main" target="_blank" rel="noopener noreferrer">
+                Masuk ke Link Spesial
+            </a>
+            
+            <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #666;">
+                (Akan terbuka di tab baru)
+            </p>
+        </div>
+    </section>
+
+    <!-- Konten Pendukung (Opsional) -->
+    <section class="features" id="about">
+        <h2 class="section-title">Tentang Kami</h2>
+        <div class="feature-grid">
+            <div class="card">🚀 Layanan Terbaik</div>
+            <div class="card">📱 Mudah Diakses</div>
+            <div class="card">🔒 Aman & Cepat</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 BrandSaya. Dibuat untuk mengarahkan kunjungan.</p>
+    </footer>
+
+    <script>
+        // Smooth scroll untuk menu dalam halaman
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Warna navbar berubah saat scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = "0 2px 10px rgba(0,0,0,0.2)";
+            } else {
+                header.style.boxShadow = "0 2px 10px rgba(0,0,0,0.1)";
+            }
+        });
+    </script>
+</body>
+</html>
